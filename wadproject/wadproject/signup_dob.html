@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Signup - DOB</title>
+
+<style>
+body{background:#F9EBDE;color:#815854;}
+input{border:2px solid #88635f;}
+button{background:#88635f;color:#F9EBDE;}
+fieldset{border:3px solid #88635f;}
+
+#errorBox{
+    display:none;
+    position:fixed;
+    right:20px;
+    top:120px;
+    width:340px;
+    background:#fff0f0;
+    border:2px solid #88635f;
+    padding:15px;
+}
+</style>
+
+<script>
+function validateDOB(){
+    var dob = document.getElementById("dob").value.trim();
+    var pin = document.getElementById("pin").value.trim();
+    var box = document.getElementById("errorBox");
+
+    box.innerHTML = "";
+    box.style.display = "none";
+
+    var errors = [];
+    var dobRegex = /^(\d{2})-(\d{2})-(\d{4})$/;
+
+    if(!dobRegex.test(dob)){
+        errors.push("DOB must be in DD-MM-YYYY format");
+    } else {
+        var p = dob.split("-");
+        var d = new Date(p[2], p[1]-1, p[0]);
+        if(d.getDate()!=p[0] || d.getMonth()!=p[1]-1){
+            errors.push("Invalid Date of Birth entered");
+        }
+    }
+
+    if(!/^[567][0-9]{5}$/.test(pin)){
+        errors.push("Postal Code must be 6 digits starting with 5, 6, or 7");
+    }
+
+    if(errors.length > 0){
+        box.innerHTML = "<b>Please correct:</b><br><br>" + errors.join("<br>");
+        box.style.display = "block";
+        return false;
+    }
+
+    window.location.href="signup_contact.html";
+}
+
+function goBack(){
+    window.location.href="signup_user.html";
+}
+</script>
+</head>
+
+<body>
+<div id="errorBox"></div>
+
+<center>
+<table width="350">
+<tr><td>
+<fieldset>
+<legend><h2>Step 3: DOB & Postal Code</h2></legend>
+
+Date of Birth (DD-MM-YYYY):<br>
+<input type="text" id="dob"><br><br>
+
+Postal Code:<br>
+<input type="text" id="pin"><br><br>
+
+<button onclick="goBack()">Back</button>
+<button onclick="validateDOB()">Next</button>
+</fieldset>
+</td></tr>
+</table>
+</center>
+</body>
+</html>

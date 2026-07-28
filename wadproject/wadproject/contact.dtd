@@ -1,0 +1,7 @@
+<!ELEMENT contact (details)>
+<!ELEMENT details (name, email, primaryContact, alternateContact, location)>
+<!ELEMENT name (#PCDATA)>
+<!ELEMENT email (#PCDATA)>
+<!ELEMENT primaryContact (#PCDATA)>
+<!ELEMENT alternateContact (#PCDATA)>
+<!ELEMENT location (#PCDATA)>

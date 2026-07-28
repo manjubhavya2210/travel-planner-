@@ -1,0 +1,20 @@
+contact {
+    display: block;
+    background-color: #F9EBDE;
+    font-family: Arial, sans-serif;
+    padding: 20px;
+    color: #815854;
+}
+
+details {
+    display: block;
+    border: 2px solid #815854;
+    padding: 15px;
+    width: 400px;
+}
+
+name, email, primaryContact, alternateContact, location {
+    display: block;
+    margin: 10px 10px;
+    font-size: 18px;
+}

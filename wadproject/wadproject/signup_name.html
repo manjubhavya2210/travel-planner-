@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Signup - Name</title>
+
+<style>
+body{background:#F9EBDE;color:#815854;}
+input{border:2px solid #88635f;}
+button{background:#88635f;color:#F9EBDE;}
+fieldset{border:3px solid #88635f;}
+
+#errorBox{
+    display:none;
+    position:fixed;
+    right:20px;
+    top:120px;
+    width:320px;
+    background:#fff0f0;
+    border:2px solid #88635f;
+    padding:15px;
+    box-shadow:0 0 10px rgba(0,0,0,0.2);
+}
+</style>
+
+<script>
+function validateName(){
+    var fname = document.getElementById("fname").value.trim();
+    var lname = document.getElementById("lname").value.trim();
+    var box = document.getElementById("errorBox");
+
+    box.innerHTML = "";
+    box.style.display = "none";
+
+    var nameRegex = /^[A-Za-z]{8,}$/;
+    var errors = [];
+
+    if(!nameRegex.test(fname)){
+        errors.push("First Name must contain only alphabets and minimum 8 characters");
+    }
+    if(!nameRegex.test(lname)){
+        errors.push("Last Name must contain only alphabets and minimum 8 characters");
+    }
+
+    if(errors.length > 0){
+        box.innerHTML = "<b>Please correct:</b><br><br>" + errors.join("<br>");
+        box.style.display = "block";
+        return false;
+    }
+
+    window.location.href="signup_user.html";
+}
+</script>
+</head>
+
+<body>
+<div id="errorBox"></div>
+
+<center>
+<table width="350">
+<tr><td>
+<fieldset>
+<legend><h2>Step 1: Name Details</h2></legend>
+
+First Name:<br>
+<input type="text" id="fname"><br><br>
+
+Last Name:<br>
+<input type="text" id="lname"><br><br>
+
+<button onclick="validateName()">Next</button>
+</fieldset>
+</td></tr>
+</table>
+</center>
+</body>
+</html>

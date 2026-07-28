@@ -1,0 +1,39 @@
+savedTrips {
+    display: block;
+    background-color: #F9EBDE;
+    font-family: Arial, sans-serif;
+    padding: 15px;
+    color: #815854;
+}
+
+page {
+    display: block;
+    margin-bottom: 15px;
+}
+
+title {
+    display: block;
+    font-size: 22px;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+description {
+    display: block;
+    margin-bottom: 10px;
+    font-size: 14px;
+}
+
+trip {
+    display: block;
+    border: 1.5px solid #815854;
+    padding: 6px;
+    margin-bottom: 8px;
+    width: 250px;         
+}
+
+destination, country, duration, status {
+    display: block;
+    font-size: 14px;     
+    margin: 2px 0;
+}

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Signup - Username</title>
+
+<style>
+body{background:#F9EBDE;color:#815854;}
+input{border:2px solid #88635f;}
+button{background:#88635f;color:#F9EBDE;}
+fieldset{border:3px solid #88635f;}
+
+#errorBox{
+    display:none;
+    position:fixed;
+    right:20px;
+    top:120px;
+    width:320px;
+    background:#fff0f0;
+    border:2px solid #88635f;
+    padding:15px;
+}
+</style>
+
+<script>
+function validateUser(){
+    var uname = document.getElementById("uname").value.trim();
+    var pwd = document.getElementById("pwd").value.trim();
+    var box = document.getElementById("errorBox");
+
+    box.innerHTML = "";
+    box.style.display = "none";
+
+    var errors = [];
+    var userRegex = /^(?=.*[A-Za-z])(?=.*[0-9])(?=.*_)[A-Za-z0-9_]+$/;
+    var passRegex = /^(?=.*[A-Z])(?=.*[^A-Za-z0-9]).{8,}$/;
+
+    if(!userRegex.test(uname)){
+        errors.push("Username must contain alphabets, numbers and underscore only");
+    }
+
+    if(!passRegex.test(pwd)){
+        errors.push("Password must be at least 8 characters with one uppercase and one special symbol");
+    }
+
+    if(errors.length > 0){
+        box.innerHTML = "<b>Please correct:</b><br><br>" + errors.join("<br>");
+        box.style.display = "block";
+        return false;
+    }
+
+    window.location.href="signup_dob.html";
+}
+
+function goBack(){
+    window.location.href="signup_name.html";
+}
+</script>
+</head>
+
+<body>
+<div id="errorBox"></div>
+
+<center>
+<table width="350">
+<tr><td>
+<fieldset>
+<legend><h2>Step 2: Account Details</h2></legend>
+
+Username:<br>
+<input type="text" id="uname"><br><br>
+
+Password:<br>
+<input type="password" id="pwd"><br><br>
+
+<button onclick="goBack()">Back</button>
+<button onclick="validateUser()">Next</button>
+</fieldset>
+</td></tr>
+</table>
+</center>
+</body>
+</html>

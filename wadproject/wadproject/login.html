@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login - TripBot Planner</title>
+
+    <style>
+        body{
+            background:#F9EBDE;
+            color:#815854;
+        }
+
+        input,button{
+            border:2px solid #88635f;
+            color:#815854;
+        }
+
+        button,input[type=submit]{
+            background:#88635f;
+            color:#F9EBDE;
+        }
+
+        a{
+            color:#815854;
+        }
+
+        fieldset{
+            border:3px solid #88635f;
+        }
+    </style>
+
+    <script>
+        /* Change Background Color */
+        function changeBg(){
+            if(document.body.style.background == "rgb(249, 235, 222)"){
+                document.body.style.background = "#E6D3C2";
+            } else {
+                document.body.style.background = "#F9EBDE";
+            }
+        }
+
+        /* Login Validation */
+        function validateLogin(){
+            var user = document.getElementById("user").value;
+            var pass = document.getElementById("pass").value;
+
+            var emailRegex = /^[a-zA-Z0-9]+@[a-zA-Z]+\.[a-zA-Z]+$/;
+            var mobileRegex = /^[0-9]{10}$/;
+            var passRegex = /^(?=.*[A-Z])(?=.*[\W_]).{8,}$/;
+
+            if(!(emailRegex.test(user) || mobileRegex.test(user))){
+                alert("Enter valid Email ID or 10-digit Mobile Number");
+                return false;
+            }
+
+            if(!passRegex.test(pass)){
+                alert("Password must be minimum 8 characters with one uppercase and one special symbol");
+                return false;
+            }
+
+            alert("Login Successful");
+        }
+    </script>
+</head>
+
+<body>
+
+<!-- Background Change Button -->
+<center>
+    <button onclick="changeBg()">Change Background</button>
+</center>
+<br>
+
+<table width="100%" height="100%">
+    <tr>
+        <td align="center" valign="middle">
+
+            <table width="350">
+                <tr>
+                    <td>
+                        <fieldset>
+                            <legend><h1><b>Login</b></h1></legend>
+
+                            Email or Mobile:<br>
+                            <input type="text" id="user"><br><br>
+
+                            Password:<br>
+                            <input type="password" id="pass"><br><br>
+
+                            <input type="submit" value="Login" onclick="validateLogin()"><br><br>
+
+                            <a href="forgotpassword.html">Forgot Password?</a><br><br>
+                            <a href="signup_name.html">Create an Account</a>
+                        </fieldset>
+                    </td>
+                </tr>
+            </table>
+
+        </td>
+    </tr>
+</table>
+
+</body>
+</html>

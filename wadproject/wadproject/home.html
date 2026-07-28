@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Home</title>
+
+    <style>
+        body {
+            margin: 0;
+            background-color: #F9EBDE;
+            color: #815854;
+            font-family: Arial, sans-serif;
+            transition: background-color 0.5s;
+        }
+
+        p {
+            font-size: 18px;
+            font-style: italic;
+        }
+
+        .change {
+            cursor: pointer;
+            font-size: 14px;
+            text-decoration: underline;
+            color: #815854;
+        }
+
+        .change:hover {
+            color: #6b4743;
+        }
+
+        #tripImage {
+            border: 5px solid transparent;
+            transition: border 0.3s;
+        }
+    </style>
+</head>
+
+<body>
+
+<center>
+    <h1 id="title">Welcome to TripBot Planner</h1>
+
+    <p id="text1">Plan your perfect trip with AI-powered itineraries.</p>
+    <p id="text2">Search destinations, plan trips, and save itineraries.</p>
+
+    <!-- Change text -->
+    <span class="change" onclick="changeText()">let's go</span>
+
+    <br><br>
+
+    <!-- Image -->
+    <img id="tripImage" src="logo2.html.jpg" width="600" height="400" alt="Travel Image"
+         onmouseover="mouseOverImage()" 
+         onmouseout="mouseOutImage()" 
+         onclick="imageClicked()">
+
+    <br><br>
+
+    <!-- Change image -->
+    <span class="change" onclick="changeImage()">change image</span>
+
+    <br><br>
+
+    <!-- Change background -->
+    <span class="change" onclick="changeBgColor()">change background</span>
+</center>
+
+<script>
+    function changeText() {
+        document.getElementById("title").innerHTML = "Your Smart Travel Companion";
+        document.getElementById("text1").innerHTML = "Plan trips effortlessly using AI.";
+        document.getElementById("text2").innerHTML = "Personalized itineraries in seconds.";
+    }
+
+    let imgFlag = 0;
+    function changeImage() {
+        if (imgFlag == 0) {
+            document.getElementById("tripImage").src = "travel2.jpg";
+            imgFlag = 1;
+        } else {
+            document.getElementById("tripImage").src = "logo2.html.jpg";
+            imgFlag = 0;
+        }
+    }
+
+    function mouseOverImage() {
+        document.getElementById("tripImage").style.border = "5px solid #88635f";
+    }
+
+    function mouseOutImage() {
+        document.getElementById("tripImage").style.border = "5px solid transparent";
+    }
+
+    function imageClicked() {
+        alert("You clicked the Trip Image!");
+    }
+
+    let bgFlag = 0;
+    function changeBgColor() {
+        if (bgFlag == 0) {
+            document.body.style.backgroundColor = "#E8D5C4";
+            bgFlag = 1;
+        } else {
+            document.body.style.backgroundColor = "#F9EBDE";
+            bgFlag = 0;
+        }
+    }
+</script>
+
+</body>
+</html>

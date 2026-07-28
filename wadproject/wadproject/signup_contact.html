@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Signup - Contact</title>
+
+<style>
+body{background:#F9EBDE;color:#815854;}
+input{border:2px solid #88635f;}
+button{background:#88635f;color:#F9EBDE;}
+fieldset{border:3px solid #88635f;}
+
+#messageBox{
+    display:none;
+    position:fixed;
+    right:20px;
+    top:120px;
+    width:340px;
+    background:#fff0f0;
+    border:2px solid #88635f;
+    padding:15px;
+    box-shadow:0 0 10px rgba(0,0,0,0.2);
+}
+
+.success{
+    background:#f0fff0;
+}
+</style>
+
+<script>
+function validateContact(){
+    var mobile = document.getElementById("mobile").value.trim();
+    var email = document.getElementById("email").value.trim();
+    var box = document.getElementById("messageBox");
+
+    box.innerHTML = "";
+    box.className = "";
+    box.style.display = "none";
+
+    var errors = [];
+
+    if(!/^[0-9]{10}$/.test(mobile)){
+        errors.push("Mobile Number must contain exactly 10 digits");
+    }
+
+    if(!/^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/.test(email)){
+        errors.push("Email must be in mailid@domainname.com format");
+    }
+
+    if(errors.length > 0){
+        box.innerHTML = "<b>Please correct the following:</b><br><br>" + errors.join("<br>");
+        box.style.display = "block";
+        return false;
+    }
+
+    box.className = "success";
+    box.innerHTML = "<b>Registration Successful!</b><br><br>Your contact details have been saved.";
+    box.style.display = "block";
+}
+
+function goBack(){
+    window.location.href="signup_dob.html";
+}
+</script>
+</head>
+
+<body>
+<div id="messageBox"></div>
+
+<center>
+<table width="350">
+<tr>
+<td>
+<fieldset>
+<legend><h2>Step 4: Contact Details</h2></legend>
+
+Mobile Number:<br>
+<input type="text" id="mobile"><br><br>
+
+Email ID:<br>
+<input type="text" id="email"><br><br>
+
+<button onclick="goBack()">Back</button>
+<button onclick="validateContact()">Submit</button>
+</fieldset>
+</td>
+</tr>
+</table>
+</center>
+</body>
+</html>

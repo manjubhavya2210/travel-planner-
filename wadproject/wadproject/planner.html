@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Planner</title>
+    <style>
+        body{
+            background:#F9EBDE;
+            color:#815854;
+            font-family: Arial, sans-serif;
+            text-align:center;
+        }
+
+        input, button{
+            background:#F9EBDE;
+            border:2px solid #88635f;
+            color:#815854;
+            padding:5px 10px;
+            margin:3px 0;
+        }
+
+        button{
+            background:#88635f;
+            color:#F9EBDE;
+            cursor:pointer;
+        }
+
+        ul{
+            list-style-type: square;
+            margin-top:10px;
+            text-align:left;
+            display:inline-block;
+        }
+
+        #indiaMap {
+            margin-top:20px;
+            max-width:600px;
+            width:80%;
+            border:2px solid #88635f;
+        }
+
+        #stateResult {
+            font-weight:bold;
+            color:#815854;
+            font-size:16px;
+            margin-top:5px;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>Travel Planner</h1>
+
+<!-- Single City Planner -->
+<h2>Single City Planner</h2>
+<form>
+    <label>City:</label><br>
+    <input type="text" id="singleCity"><br><br>
+
+    <label>Days:</label><br>
+    <input type="number" id="days"><br><br>
+
+    <button type="button" onclick="addSingleCity()">Add City</button>
+    <button type="button" onclick="submitSingleCity()">Submit</button>
+</form>
+
+<ul id="singleCityList"></ul>
+
+<!-- ---------- India Map Image Mapping ---------- -->
+<h2>Select a State in India</h2>
+
+<img id="indiaMap" src="india_map.jpg" usemap="#indiamap" alt="India Map">
+
+<map name="indiamap">
+    <area shape="poly" coords="120,220,150,200,180,220,150,240"
+          href="javascript:void(0)"
+          onclick="showState('Maharashtra')">
+
+    <area shape="poly" coords="60,140,100,120,130,160,90,180"
+          href="javascript:void(0)"
+          onclick="showState('Gujarat')">
+
+    <area shape="poly" coords="80,60,150,40,200,80,140,100"
+          href="javascript:void(0)"
+          onclick="showState('Rajasthan')">
+
+    <area shape="poly" coords="170,300,220,280,250,320,200,340"
+          href="javascript:void(0)"
+          onclick="showState('Karnataka')">
+
+    <area shape="poly" coords="250,350,300,330,350,370,290,380"
+          href="javascript:void(0)"
+          onclick="showState('Tamil Nadu')">
+
+    <area shape="poly" coords="200,60,240,40,280,80,240,100"
+          href="javascript:void(0)"
+          onclick="showState('Uttar Pradesh')">
+
+    <area shape="poly" coords="300,120,350,100,380,140,340,160"
+          href="javascript:void(0)"
+          onclick="showState('West Bengal')">
+
+    <area shape="poly" coords="80,250,120,230,150,260,110,280"
+          href="javascript:void(0)"
+          onclick="showState('Madhya Pradesh')">
+
+    <area shape="poly" coords="320,220,360,200,390,240,350,260"
+          href="javascript:void(0)"
+          onclick="showState('Odisha')">
+
+    <area shape="poly" coords="400,300,440,280,470,320,430,340"
+          href="javascript:void(0)"
+          onclick="showState('Andhra Pradesh')">
+</map>
+
+<p id="stateResult">Click on a state</p>
+
+<hr>
+
+<!-- Multi City Planner -->
+<h2>Multi City Planner</h2>
+<form action="itinerary.html">
+    <label>City 1:</label><br>
+    <input type="text" name="city1"><br><br>
+
+    <label>City 2:</label><br>
+    <input type="text" name="city2"><br><br>
+
+    <label>City 3:</label><br>
+    <input type="text" name="city3"><br><br>
+
+    <label>City 4:</label><br>
+    <input type="text" name="city4"><br><br>
+
+    <label>Days:</label><br>
+    <input type="number" name="totaldays"><br><br>
+
+    <button type="submit">Generate Itinerary</button>
+</form>
+
+<script>
+    // ---------- Single City Planner ----------
+    let singleCities = [];
+
+    function addSingleCity(){
+        let city = document.getElementById("singleCity").value;
+        if(city !== ""){
+            singleCities.push(city);
+            let li = document.createElement("li");
+            li.innerText = city;
+            document.getElementById("singleCityList").appendChild(li);
+            document.getElementById("singleCity").value = "";
+        }
+    }
+
+    function submitSingleCity(){
+        if(singleCities.length === 0){
+            alert("No city added!");
+        } else {
+            alert("Single City Planner Submission:\n" + singleCities.join(", "));
+        }
+    }
+
+    // ---------- JS Image Mapping ----------
+    function showState(name){
+        document.getElementById("stateResult").innerText =
+        "You clicked on " + name;
+    }
+</script>
+
+</body>
+</html>

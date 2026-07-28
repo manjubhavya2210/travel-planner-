@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<itinerary>
+    <page>
+        <title>Your Itinerary</title>
+        <description>
+            This page displays the planned travel schedule for the trip.
+        </description>
+    </page>
+
+    <tripDetails>
+        <destination>Goa</destination>
+        <country>India</country>
+        <duration>3 Days</duration>
+        <travelMode>Flight</travelMode>
+        <accommodation>Beach Resort</accommodation>
+    </tripDetails>
+
+    <tripDetails>
+        <destination>Delhi</destination>
+        <country>India</country>
+        <duration>2 Days</duration>
+        <travelMode>Train</travelMode>
+        <accommodation>City Hotel</accommodation>
+    </tripDetails>
+
+    <schedule>
+        <day>
+            <dayNumber>Day 1</dayNumber>
+            <activity>Arrival and Beach Visit in Goa</activity>
+        </day>
+
+        <day>
+            <dayNumber>Day 2</dayNumber>
+            <activity>Sightseeing and Water Sports in Goa</activity>
+        </day>
+
+        <day>
+            <dayNumber>Day 3</dayNumber>
+            <activity>Travel to Delhi</activity>
+        </day>
+
+        <day>
+            <dayNumber>Day 4</dayNumber>
+            <activity>Historical Monuments Visit in Delhi</activity>
+        </day>
+
+        <day>
+            <dayNumber>Day 5</dayNumber>
+            <activity>Shopping and Departure from Delhi</activity>
+        </day>
+    </schedule>
+</itinerary>

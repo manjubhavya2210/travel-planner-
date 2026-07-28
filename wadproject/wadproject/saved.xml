@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/css" href="saved.css"?>
+
+<savedTrips>
+    <page>
+        <title>Saved Trips</title>
+        <description>Your saved travel plans in India are listed below.</description>
+    </page>
+
+    <trips>
+        <trip>
+            <destination>Goa</destination>
+            <country>India</country>
+            <duration>3</duration>
+            <status>Saved</status>
+        </trip>
+
+        <trip>
+            <destination>Delhi</destination>
+            <country>India</country>
+            <duration>4</duration>
+            <status>Saved</status>
+        </trip>
+
+        <trip>
+            <destination>Jaipur</destination>
+            <country>India</country>
+            <duration>2</duration>
+            <status>Saved</status>
+        </trip>
+    </trips>
+</savedTrips>

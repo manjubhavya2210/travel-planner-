@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/css" href="contact.css"?>
+
+<contact>
+    <details>
+        <name>Name:TripBot Planner</name>
+        <email>Email:tripbotplanner22@gmail.com</email>
+        <primaryContact>Contact:918976534210</primaryContact>
+        <alternateContact>Alternate phone number:+919765589998</alternateContact>
+        <location>Location:India</location>
+    </details>
+</contact>

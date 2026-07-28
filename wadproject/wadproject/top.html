@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>TripBot Planner</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        h1{
+            font-family: Arial, Helvetica, sans-serif;
+            font-weight: bold;
+        }
+
+        #datetime{
+            color:#F9EBDE;
+            font-size:14px;
+            font-family: Arial;
+        }
+
+        /* Small animated icon */
+        #animatedIcon {
+            position: fixed;  /* fixed so it stays visible */
+            top: 10px;
+            left: 10px;
+            font-size: 30px;
+            color: #F9EBDE;
+            z-index: 1000;
+        }
+    </style>
+
+    <script>
+        // Display Date & Time
+        function showDateTime(){
+            var now = new Date();
+            document.getElementById("datetime").innerHTML =
+                now.toLocaleString();
+        }
+
+        // JS Animation
+        let icon = null;
+        let pos = 0;
+        let direction = 1;
+
+        function animateIcon() {
+            pos += direction;
+            if (pos > 200 || pos < 0) direction *= -1; // bounce left-right
+            icon.style.left = 10 + pos + "px";
+            requestAnimationFrame(animateIcon);
+        }
+
+        window.onload = function() {
+            showDateTime();
+
+            // start JS animation
+            icon = document.getElementById("animatedIcon");
+            animateIcon();
+        }
+    </script>
+</head>
+
+<body style="margin:0; overflow:hidden; background-color:#88635f;">
+
+<!-- Small animated icon at top-left -->
+<div id="animatedIcon"><i class="fa-solid fa-compass"></i></div>
+
+<table width="100%" height="100%">
+    <tr>
+        <td width="33%"></td>
+
+        <td width="34%" align="center" valign="middle">
+            <h1 style="margin:0; font-size:40px; color:#F9EBDE;">
+                <i class="fa-solid fa-compass"></i>
+                TripBot Planner
+            </h1>
+        </td>
+
+        <td width="33%" align="right" valign="bottom">
+            <!-- Date & Time -->
+            <div id="datetime"></div>
+            <br>
+
+            <a href="login.html" target="contentFrame">
+                <button>Login</button>
+            </a>
+            &nbsp;&nbsp;
+            <a href="signup_name.html" target="contentFrame">
+                <button>Sign Up</button>
+            </a>
+        </td>
+    </tr>
+</table>
+
+</body>
+</html>
